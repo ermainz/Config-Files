@@ -1,8 +1,10 @@
 Claude Code status line
 
-Shows: [HH:MM] session-name ~/cwd : (git branch) : model [effort] ctx N% : 5h N% 7d N%
+Shows (two rows):
+  [HH:MM] session-name ~/cwd : (git branch)
+  model [effort] ctx N% : 5h N% 7d N%
   ctx, 5h and 7d are % used (green <50, yellow, magenta >=75, red >=90).
-  5h/7d are plan rate limits (subscribers only); session-name only when set via --name or /rename.
+  5h/7d are plan rate limits (subscribers only); session-name is from --name, /rename, or Claude's auto-generated title.
   The git branch segment only appears inside a git repo.
 
 Files

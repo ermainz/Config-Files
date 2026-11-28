@@ -79,15 +79,21 @@ printf ' \033[34m%s\033[0m' "$display_cwd"
 # Branch segment only inside a git repo, so no dangling " :" elsewhere.
 [ -n "$git_branch" ] && printf ' :\033[1;34m%s\033[0m' "$git_branch"
 
-[ -n "$model" ]  && printf ' : \033[1;35m%s\033[0m' "$model"
-[ -n "$effort" ] && printf ' \033[%sm[%s]\033[0m' "$effort_color" "$effort"
-[ -n "$ctx" ]    && printf ' \033[%smctx %s%%\033[0m' "$(pct_color "$ctx")" "$ctx"
+# Second row: model [effort] ctx N% : 5h N% 7d N%. Built up as segments so it
+# never starts with a stray separator, and skipped entirely when empty.
+ESC=$'\033'
+line2=""
+add() { line2="${line2:+$line2 }$1"; }
 
-# Plan rate limits, e.g. " : 5h 34% 7d 61%"; each window only when reported.
-if [ -n "$rl5" ] || [ -n "$rl7" ]; then
-  printf ' :'
-  [ -n "$rl5" ] && printf ' \033[%sm5h %s%%\033[0m' "$(pct_color "$rl5")" "$rl5"
-  [ -n "$rl7" ] && printf ' \033[%sm7d %s%%\033[0m' "$(pct_color "$rl7")" "$rl7"
-fi
+[ -n "$model" ]  && add "${ESC}[1;35m${model}${ESC}[0m"
+[ -n "$effort" ] && add "${ESC}[${effort_color}m[${effort}]${ESC}[0m"
+[ -n "$ctx" ]    && add "${ESC}[$(pct_color "$ctx")mctx ${ctx}%${ESC}[0m"
+
+# Plan rate limits; each window only when reported.
+[ -n "$line2" ] && [ -n "$rl5$rl7" ] && add ":"
+[ -n "$rl5" ] && add "${ESC}[$(pct_color "$rl5")m5h ${rl5}%${ESC}[0m"
+[ -n "$rl7" ] && add "${ESC}[$(pct_color "$rl7")m7d ${rl7}%${ESC}[0m"
+
+[ -n "$line2" ] && printf '\n%s' "$line2"
 
 exit 0
