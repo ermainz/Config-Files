@@ -1,7 +1,8 @@
 Claude Code status line
 
-Shows: [HH:MM] ~/cwd : (git branch) : model [effort] ctx N%
-  ctx is % of the context window used (green <50, yellow, magenta >=75, red >=90).
+Shows: [HH:MM] session-name ~/cwd : (git branch) : model [effort] ctx N% : 5h N% 7d N%
+  ctx, 5h and 7d are % used (green <50, yellow, magenta >=75, red >=90).
+  5h/7d are plan rate limits (subscribers only); session-name only when set via --name or /rename.
   The git branch segment only appears inside a git repo.
 
 Files
