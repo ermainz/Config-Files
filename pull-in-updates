@@ -8,3 +8,5 @@ cp ~/.gvimrc .
 cp ~/.tmux.conf .
 cp ~/.vimrc .
 cp ~/.config/nvim/init.vim .
+cp ~/.claude/statusline-command.sh claude/
+jq '{statusLine}' ~/.claude/settings.json > claude/settings-statusline.json

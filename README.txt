@@ -5,5 +5,6 @@ this repo will have the following files:
 .gvimrc
 .vim/
 .vimrc
+claude/     (Claude Code status line; see claude/README.txt)
 
 ...and maybe some more.
